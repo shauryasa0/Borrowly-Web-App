@@ -1,0 +1,86 @@
+body {
+  background-color: #f4f1ea;
+  color: #1f2933;
+}
+
+.site-header {
+  background-color: #23415f;
+  border-bottom: 0.3rem solid #b88b4a;
+  color: #ffffff;
+}
+
+.site-label {
+  color: #d8e5f2;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.header-tagline {
+  max-width: 40rem;
+  color: #e6eef6;
+}
+
+.site-nav {
+  background-color: #ffffff;
+}
+
+.nav-pills .nav-link {
+  color: #23415f;
+  border: 1px solid #d5cdc0;
+  background-color: #ffffff;
+}
+
+.nav-pills .nav-link:hover,
+.nav-pills .nav-link:focus {
+  color: #163b5b;
+  background-color: #f2ede3;
+}
+
+.nav-pills .nav-link.active {
+  background-color: #23415f;
+  border-color: #23415f;
+  color: #ffffff;
+}
+
+.status-badge {
+  font-size: 0.8rem;
+}
+
+.status-badge-borrowed {
+  background-color: #f5d18a;
+  color: #5b4315;
+}
+
+.status-badge-warning {
+  background-color: #f8d4c4;
+  color: #7a321f;
+}
+
+.status-badge-returned {
+  background-color: #d9ecd4;
+  color: #255d2b;
+}
+
+.section-heading {
+  color: #23415f;
+}
+
+.table-note {
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.site-footer {
+  background-color: #ffffff;
+  color: #394656;
+}
+
+.site-footer address {
+  font-style: normal;
+}
+
+.reminder-list .list-group-item {
+  background-color: transparent;
+  border-color: #e5ded2;
+}
