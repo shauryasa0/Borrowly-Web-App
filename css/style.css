@@ -84,3 +84,26 @@ body {
   background-color: transparent;
   border-color: #e5ded2;
 }
+
+.form-group label {
+  display: block;
+  padding-bottom: .5em
+}
+
+.form-group label input {
+  display: block;
+}
+
+.form-group fieldset{
+  padding-bottom: 1rem;
+}
+
+.form-group legend {
+  font-size: 1.2rem;
+  font-weight: 600
+}
+
+.form-group {
+  padding: 1.5rem 0;
+}
+
