@@ -367,6 +367,20 @@ body {
 }
 
 
+.home-section {
+  margin-bottom: 2rem;
+}
+
+.home-activity-list {
+  list-style: none;
+  padding: 0;
+}
+
+.home-activity-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #e5ded2;
+}
+
 @media (min-width: 1200px) {
     .container {
         max-width: 1140px;
