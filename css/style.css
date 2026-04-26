@@ -301,6 +301,8 @@ body {
 
 .form-group label input {
   display: block;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .form-group fieldset{
@@ -314,6 +316,27 @@ body {
 
 .form-group {
   padding: 1.5rem 0;
+}
+
+label .short {
+  max-width: 50%;
+}
+
+label .date {
+  max-width: 35%;
+}
+
+label .detailed {
+  min-width: 100%;
+  field-sizing: content;
+}
+
+section.card {
+  max-width: 800px;
+}
+
+.table-responsive {
+  width: 100%;
 }
 
 @media (min-width: 598px) {
