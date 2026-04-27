@@ -87,15 +87,6 @@ body {
   text-transform: uppercase;
 }
 
-.status-borrowed {
-  background-color: #f5d18a;
-  color: #5b4315;
-}
-
-.status-returned {
-  background-color: #d9ecd4;
-  color: #255d2b;
-}
 
 .action-buttons {
   display: flex;
