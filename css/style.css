@@ -449,9 +449,7 @@ body {
     height: 72px;
     width: 72px;
   }
-}
 
-@media (min-width: 768px) {
   .desktop-table-view {
     display: block;
   }
