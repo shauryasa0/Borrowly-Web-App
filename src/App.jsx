@@ -1,25 +1,26 @@
 import { useState } from 'react';
-// import EquipmentList from './EquipmentList';
-import BorrowForm from './components/BorrowForm';
-// import AboutPage from './AboutPage';
+import EquipmentList from './EquipmentList';
+import BorrowForm from './BorrowForm';
+import AboutPage from './AboutPage';
 
 function App() {
   // Use state to track which "page" is active
-  const [currentPage, setCurrentPage] = useState('BORROW');
+  const [currentPage, setCurrentPage] = useState('HOME');
 
   return (
-    <div className="app-container">
-      <nav>
-        <button onClick={() => setCurrentPage('HOME')}>Home</button>
-        <button onClick={() => setCurrentPage('BORROW')}>Borrow</button>
-        <button onClick={() => setCurrentPage('ABOUT')}>About</button>
-      </nav>
+    <BrowserRouter>
+      <div className="app-container">
+        <nav>
+          <Link to="/">Home</Link>
+          <Link to="/borrow">Borrow</Link>
+          <Link to="/about">About</Link>
+        </nav>
 
       <main>
         {/* Only the component that matches the state will render */}
-        {/* {currentPage === 'HOME' && <EquipmentList />} */}
+        {currentPage === 'HOME' && <EquipmentList />}
         {currentPage === 'BORROW' && <BorrowForm />}
-        {/* {currentPage === 'ABOUT' && <AboutPage />} */}
+        {currentPage === 'ABOUT' && <AboutPage />}
       </main>
     </div>
   );
