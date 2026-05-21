@@ -1,6 +1,7 @@
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import EquipmentList from './components/EquipmentList';
 import BorrowForm from './components/BorrowForm';
+import equipmentData from './data/equipmentData';
 
 function App() {
   return (
@@ -14,7 +15,7 @@ function App() {
 
         <main>
           <Routes>
-            <Route path="/" element={<EquipmentList />} />
+            <Route path="/" element={<EquipmentList equipment={equipmentData} />} />
             <Route path="/borrow" element={<BorrowForm />} />
             <Route path="/about" element={<p className="p-3">About page coming soon.</p>} />
           </Routes>

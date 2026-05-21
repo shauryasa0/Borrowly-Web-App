@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import equipmentData from '../data/equipmentData';
 import '../index.css';
 
 const STATUS_LABELS = {
@@ -67,11 +66,11 @@ function EquipmentCard({ item }) {
   );
 }
 
-export default function EquipmentList() {
+export default function EquipmentList({ equipment }) {
   const [statusFilter, setStatusFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const filtered = equipmentData.filter((item) => {
+  const filtered = equipment.filter((item) => {
     const matchesStatus = statusFilter === 'all' || item.status === statusFilter;
     const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesStatus && matchesSearch;
@@ -175,11 +174,19 @@ export default function EquipmentList() {
             <section className="card shadow-sm border-0 h-100">
               <div className="card-body p-3">
                 <h2 className="h5 section-heading mb-3">Return reminders</h2>
-                <ul className="list-unstyled d-grid gap-3 mb-0">
-                  <li>MacBook should be returned before Tuesday practice.</li>
-                  <li>Extension cord bin is due before the volunteer fair setup.</li>
-                  <li>iPhone 18 checkout should be reviewed for display.</li>
-                </ul>
+                {equipment.filter((item) => item.status === 'borrowed' || item.status === 'due-soon').length === 0 ? (
+                  <p className="text-muted mb-0">No pending returns.</p>
+                ) : (
+                  <ul className="list-unstyled d-grid gap-3 mb-0">
+                    {equipment
+                      .filter((item) => item.status === 'borrowed' || item.status === 'due-soon')
+                      .map((item) => (
+                        <li key={item.id}>
+                          <strong>{item.name}</strong> — due {item.dueDate}, borrowed by {item.borrower}.
+                        </li>
+                      ))}
+                  </ul>
+                )}
               </div>
             </section>
           </div>
