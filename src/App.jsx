@@ -1,12 +1,8 @@
-import { useState } from 'react';
-import EquipmentList from './EquipmentList';
-import BorrowForm from './BorrowForm';
-import AboutPage from './AboutPage';
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import EquipmentList from './components/EquipmentList';
+import BorrowForm from './components/BorrowForm';
 
 function App() {
-  // Use state to track which "page" is active
-  const [currentPage, setCurrentPage] = useState('HOME');
-
   return (
     <BrowserRouter>
       <div className="app-container">
@@ -16,13 +12,15 @@ function App() {
           <Link to="/about">About</Link>
         </nav>
 
-      <main>
-        {/* Only the component that matches the state will render */}
-        {currentPage === 'HOME' && <EquipmentList />}
-        {currentPage === 'BORROW' && <BorrowForm />}
-        {currentPage === 'ABOUT' && <AboutPage />}
-      </main>
-    </div>
+        <main>
+          <Routes>
+            <Route path="/" element={<EquipmentList />} />
+            <Route path="/borrow" element={<BorrowForm />} />
+            <Route path="/about" element={<p className="p-3">About page coming soon.</p>} />
+          </Routes>
+        </main>
+      </div>
+    </BrowserRouter>
   );
 }
 
