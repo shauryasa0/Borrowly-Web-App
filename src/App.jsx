@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import EquipmentList from './EquipmentList';
-import BorrowForm from './BorrowForm';
-import AboutPage from './AboutPage';
+import EquipmentList from './components/EquipmentList';
+import BorrowForm from './components/BorrowForm';
 
 function App() {
   // Use state to track which "page" is active
@@ -19,7 +18,7 @@ function App() {
         {/* Only the component that matches the state will render */}
         {currentPage === 'HOME' && <EquipmentList />}
         {currentPage === 'BORROW' && <BorrowForm />}
-        {currentPage === 'ABOUT' && <AboutPage />}
+        {currentPage === 'ABOUT' && <p className="p-3">About page coming soon.</p>}
       </main>
     </div>
   );
