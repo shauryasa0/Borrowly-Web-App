@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import EquipmentList from './EquipmentList';
-import BorrowForm from './BorrowForm';
-import AboutPage from './AboutPage';
+// import EquipmentList from './EquipmentList';
+import BorrowForm from './components/BorrowForm';
+// import AboutPage from './AboutPage';
 
 function App() {
   // Use state to track which "page" is active
-  const [currentPage, setCurrentPage] = useState('HOME');
+  const [currentPage, setCurrentPage] = useState('BORROW');
 
   return (
     <div className="app-container">
@@ -17,10 +17,12 @@ function App() {
 
       <main>
         {/* Only the component that matches the state will render */}
-        {currentPage === 'HOME' && <EquipmentList />}
+        {/* {currentPage === 'HOME' && <EquipmentList />} */}
         {currentPage === 'BORROW' && <BorrowForm />}
-        {currentPage === 'ABOUT' && <AboutPage />}
+        {/* {currentPage === 'ABOUT' && <AboutPage />} */}
       </main>
     </div>
   );
 }
+
+export default App;
