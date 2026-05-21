@@ -1,26 +1,26 @@
-import { useState } from 'react';
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import EquipmentList from './components/EquipmentList';
 import BorrowForm from './components/BorrowForm';
 
 function App() {
-  // Use state to track which "page" is active
-  const [currentPage, setCurrentPage] = useState('HOME');
-
   return (
-    <div className="app-container">
-      <nav>
-        <button onClick={() => setCurrentPage('HOME')}>Home</button>
-        <button onClick={() => setCurrentPage('BORROW')}>Borrow</button>
-        <button onClick={() => setCurrentPage('ABOUT')}>About</button>
-      </nav>
+    <BrowserRouter>
+      <div className="app-container">
+        <nav>
+          <Link to="/">Home</Link>
+          <Link to="/borrow">Borrow</Link>
+          <Link to="/about">About</Link>
+        </nav>
 
-      <main>
-        {/* Only the component that matches the state will render */}
-        {currentPage === 'HOME' && <EquipmentList />}
-        {currentPage === 'BORROW' && <BorrowForm />}
-        {currentPage === 'ABOUT' && <p className="p-3">About page coming soon.</p>}
-      </main>
-    </div>
+        <main>
+          <Routes>
+            <Route path="/" element={<EquipmentList />} />
+            <Route path="/borrow" element={<BorrowForm />} />
+            <Route path="/about" element={<p className="p-3">About page coming soon.</p>} />
+          </Routes>
+        </main>
+      </div>
+    </BrowserRouter>
   );
 }
 
