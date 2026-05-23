@@ -10,6 +10,7 @@ body {
 
 .back-class {
   color: #8a632c;
+  cursor: pointer;
   display: inline-block;
   font-size: 1.1rem;
   font-weight: 500;
@@ -188,8 +189,6 @@ body {
   grid-column: 2;
   margin: 0;
 }
-
-/* app shell */
 
 .site-header {
   background-color: #23415f;
@@ -432,81 +431,156 @@ body {
   .detail-info h2 {
     font-size: 2rem;
   }
-}
 
-@media (min-width: 768px) {
-  .home-activity-list {
-    gap: 0.75rem;
+  .about-hero {
+    padding: 4rem 2rem;
   }
 
-  .home-activity-item {
-    align-items: flex-start;
-    flex-direction: row;
-  }
-
-  .home-activity-img {
-    flex-shrink: 0;
-    height: 72px;
-    width: 72px;
-  }
-
-  .desktop-table-view {
-    display: block;
-  }
-
-  .mobile-record-list {
-    display: none;
-  }
-
-  .detail-card {
-    align-items: stretch;
-    flex-direction: row;
-  }
-
-  .image-container {
-    flex: 1;
-  }
-
-  .detail-image {
-    min-height: 400px;
-  }
-
-  .detail-info {
-    align-items: flex-start;
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    justify-content: center;
-    padding: 1.5rem;
-  }
-
-  .detail-info .action-buttons {
-    width: 100%;
+  .about-section {
+    padding: 4rem 2rem;
   }
 }
 
-@media (min-width: 992px) {
-  .detail-info h2 {
-    font-size: 2.4rem;
-  }
 
-  .detail-list li {
-    font-size: 1.15rem;
-  }
-
-  .history-section {
-    padding: 1.5rem;
-  }
+.detail-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
 }
 
-@media (min-width: 1200px) {
-  .detail-card,
-  .history-section {
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  }
+.status-badge-due-soon {
+  background-color: #f8d4c4;
+  color: #7a321f;
+}
 
-  .detail-image {
-    min-height: 500px;
-  }
+.timeline-entry {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  margin-bottom: 1.5rem;
+}
+
+.timeline-dot {
+  background-color: #23415f;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #23415f;
+  height: 14px;
+  margin-left: -1.5rem;
+  margin-top: 0.25rem;
+  width: 14px;
+}
+
+.timeline-content {
+  grid-column: 2;
+}
+
+.timeline-date {
+  color: #6b7280;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin: 0 0 0.3rem;
+}
+
+.timeline-note {
+  color: #1f2933;
+  margin: 0;
+}
+
+
+.about-hero {
+  background: linear-gradient(135deg, #23415f, #163b5b);
+  color: #ffffff;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.about-hero h1 {
+  font-size: 2.5rem;
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+}
+
+.about-hero p {
+  color: #d8e5f2;
+  margin: 0;
+}
+
+.about-section {
+  padding: 3rem 1rem;
+}
+
+.about-section h2 {
+  color: #23415f;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.about-section > div {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.mission-grid,
+.team-grid,
+.features-list {
+  display: grid;
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.mission-card,
+.team-card,
+.feature-item {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem;
+}
+
+.mission-card:hover,
+.team-card:hover,
+.feature-item:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px);
+}
+
+.mission-card {
+  border-left: 4px solid #8a632c;
+}
+
+.mission-card p,
+.mission-icon,
+.feature-item p {
+  margin: 0;
+}
+
+.contact-btn {
+  background-color: #8a632c;
+  border-radius: 8px;
+  color: #ffffff;
+  display: inline-block;
+  font-weight: 700;
+  padding: 0.85rem 1.8rem;
+  text-decoration: none;
+}
+
+.contact-btn:hover {
+  background-color: #705124;
+  transform: translateY(-1px);
+}
+
+.team-card {
+  text-align: center;
+}
+
+.team-card h3 {
+  color: #23415f;
+  margin: 1rem 0 0.5rem;
+}
+
+.team-card p {
+  color: #8a632c;
+  font-size: 0.95rem;
+  margin: 0;
 }
