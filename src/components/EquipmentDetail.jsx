@@ -1,4 +1,5 @@
 import { useParams, Navigate, Link } from 'react-router-dom';
+import StatusBadge from './StatusBadge';
 
 export default function EquipmentDetail(props) {
   const params = useParams();
@@ -8,29 +9,6 @@ export default function EquipmentDetail(props) {
   if (!item) {
     return <Navigate to="/" />;
   }
-
-  const getStatusBadgeClass = (status) => {
-    const baseClass = 'status-badge';
-    if (status === 'borrowed') {
-      return `${baseClass} status-badge-borrowed`;
-    } else if (status === 'due-soon') {
-      return `${baseClass} status-badge-due-soon`;
-    } else if (status === 'returned') {
-      return `${baseClass} status-badge-returned`;
-    }
-    return baseClass;
-  };
-
-  const getStatusText = (status) => {
-    if (status === 'borrowed') {
-      return 'Currently Borrowed';
-    } else if (status === 'due-soon') {
-      return 'Due Soon';
-    } else if (status === 'returned') {
-      return 'Returned';
-    }
-    return status;
-  };
 
   return (
     <div className="detail-container">
@@ -50,9 +28,7 @@ export default function EquipmentDetail(props) {
           </div>
 
           <div className="detail-info">
-            <span className={getStatusBadgeClass(item.status)}>
-              {getStatusText(item.status)}
-            </span>
+            <StatusBadge status={item.status} />
 
             <h2>{item.name}</h2>
 

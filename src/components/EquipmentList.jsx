@@ -1,27 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-
-const STATUS_LABELS = {
-  borrowed: 'Borrowed',
-  'due-soon': 'Due Soon',
-  returned: 'Returned',
-  available: 'Available',
-};
-
-const STATUS_BADGE_CLASSES = {
-  borrowed: 'status-badge-borrowed',
-  'due-soon': 'status-badge-warning',
-  returned: 'status-badge-returned',
-  available: 'status-badge-available',
-};
-
-function StatusBadge({ status }) {
-  return (
-    <span className={`badge status-badge ${STATUS_BADGE_CLASSES[status] ? STATUS_BADGE_CLASSES[status] : ''}`}>
-      {STATUS_LABELS[status] ? STATUS_LABELS[status] : status}
-    </span>
-  );
-}
+import StatusBadge from './StatusBadge';
 
 function EquipmentCard({ item }) {
   return (
