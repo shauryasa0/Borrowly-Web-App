@@ -77,7 +77,7 @@ export default function EquipmentList({ equipment }) {
   });
 
   return (
-    <main className="py-3">
+    <div className="py-3">
       <div className="container">
         <div className="row g-3">
           <div className="col-12 col-xl-9">
@@ -192,6 +192,6 @@ export default function EquipmentList({ equipment }) {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

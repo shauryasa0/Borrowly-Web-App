@@ -29,7 +29,7 @@ export default function BorrowForm() {
 
     if (isSubmitted) {
         return (
-            <main className="py-3">
+            <div className="py-3">
                 <div className="container">
                     <section className="alert alert-success shadow-sm mx-auto content-card" role="alert">
                         <h2 className="alert-heading h4 mb-3">Request Confirmed</h2>
@@ -40,11 +40,11 @@ export default function BorrowForm() {
                         <button className="btn btn-return mt-2" onClick={() => setIsSubmitted(false)}>Submit Another Request</button>
                     </section>
                 </div>
-            </main>
+            </div>
         );
     }
     return (
-        <main className="py-3">
+        <div className="py-3">
             <div className="container">
                 <section className="card shadow-sm border-0 h-100 mx-auto content-card">
                     <div className="card-body p-3">
@@ -95,6 +95,6 @@ export default function BorrowForm() {
                     </div>
                 </section>
             </div>
-        </main>
+        </div>
     );
 }
