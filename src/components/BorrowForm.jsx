@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import '../index.css';
+import { useState } from 'react';
 
 export default function BorrowForm() {
     const [formData, setFormData] = useState({
@@ -23,8 +22,7 @@ export default function BorrowForm() {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        console.log("Borrow Request Submitted:", formData);
-        setIsSubmitted(true);
+setIsSubmitted(true);
     };
 
     if (isSubmitted) {
