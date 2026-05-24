@@ -49,6 +49,11 @@ export default function EquipmentList({ equipment }) {
   const [statusFilter, setStatusFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
+  const handleClear = () => {
+    setStatusFilter('all');
+    setSearchQuery('');
+  };
+
   const filtered = equipment.filter((item) => {
     const matchesStatus = statusFilter === 'all' || item.status === statusFilter;
     const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase());
@@ -96,7 +101,7 @@ export default function EquipmentList({ equipment }) {
                     <div className="col-12 col-sm-2">
                       <button
                         className="btn btn-return w-100"
-                        onClick={() => { setStatusFilter('all'); setSearchQuery(''); }}
+                        onClick={handleClear}
                       >
                         Clear
                       </button>
