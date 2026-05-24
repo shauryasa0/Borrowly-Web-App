@@ -1,4 +1,4 @@
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
 import EquipmentList from './components/EquipmentList';
 import BorrowForm from './components/BorrowForm';
 import EquipmentDetail from './components/EquipmentDetail';
@@ -10,9 +10,9 @@ function App() {
     <BrowserRouter>
       <div className="app-container">
         <nav>
-          <Link to="/">Home</Link>
-          <Link to="/borrow">Borrow</Link>
-          <Link to="/about">About</Link>
+          <NavLink to="/">Home</NavLink>
+          <NavLink to="/borrow">Borrow</NavLink>
+          <NavLink to="/about">About</NavLink>
         </nav>
 
         <main>
