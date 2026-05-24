@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import '../index.css';
+import { Link } from 'react-router-dom';
 
 const STATUS_LABELS = {
   borrowed: 'Borrowed',
@@ -27,7 +27,7 @@ function EquipmentCard({ item }) {
   return (
     <li className="record-card">
       <div className="record-card-header">
-        <h3>{item.name}</h3>
+        <h3><Link to={`/detail/${item.id}`}>{item.name}</Link></h3>
         <StatusBadge status={item.status} />
       </div>
       <dl className="record-details">
