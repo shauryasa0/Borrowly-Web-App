@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
 import StatusBadge from './StatusBadge';
 
@@ -6,9 +7,15 @@ export default function EquipmentDetail(props) {
   const id = Number(params.id);
   const item = props.items.find(i => i.id === id);
 
+  const [status, setStatus] = useState(item ? item.status : null);
+
   if (!item) {
     return <Navigate to="/" />;
   }
+
+  const handleMarkReturned = () => {
+    setStatus('returned');
+  };
 
   return (
     <div className="detail-container">
@@ -28,7 +35,7 @@ export default function EquipmentDetail(props) {
           </div>
 
           <div className="detail-info">
-            <StatusBadge status={item.status} />
+            <StatusBadge status={status} />
 
             <h2>{item.name}</h2>
 
@@ -69,7 +76,13 @@ export default function EquipmentDetail(props) {
             </ul>
 
             <div className="action-buttons">
-              <button className="btn btn-return">Mark as Returned</button>
+              <button
+                className="btn btn-return"
+                onClick={handleMarkReturned}
+                disabled={status === 'returned'}
+              >
+                {status === 'returned' ? 'Returned' : 'Mark as Returned'}
+              </button>
               <button className="btn btn-edit">Edit Entry</button>
             </div>
           </div>

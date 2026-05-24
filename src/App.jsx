@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Header from './components/Header';
+import Footer from './components/Footer';
 import EquipmentList from './components/EquipmentList';
 import BorrowForm from './components/BorrowForm';
 import EquipmentDetail from './components/EquipmentDetail';
@@ -20,6 +21,8 @@ function App() {
           <Route path="/about" element={<AboutPage />} />
         </Routes>
       </main>
+
+      <Footer />
     </BrowserRouter>
   );
 }
