@@ -1,6 +1,4 @@
-const title = 'About Equipment Borrowing Log';
-const subtitle = 'Managing shared resources efficiently';
-const description = 'This application provides a centralized platform for tracking borrowed equipment, managing checkout records, and maintaining condition histories. It ensures transparency and accountability in our resource-sharing process.';
+const description ='This application provides a centralized platform for tracking borrowed equipment, managing checkout records, and maintaining condition histories. It ensures transparency and accountability in our resource-sharing process.';
 
 const missionItems = [
   'Streamline equipment borrowing and tracking',
@@ -45,11 +43,6 @@ export default function AboutPage() {
 
   return (
     <>
-      <section className="about-hero">
-        <h1>{title}</h1>
-        <p>{subtitle}</p>
-      </section>
-
       <section className="about-section">
         <div>
           <h2>Our Mission</h2>
