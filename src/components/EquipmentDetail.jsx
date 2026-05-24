@@ -1,6 +1,4 @@
-import React from 'react';
-import { useParams, Navigate } from 'react-router-dom';
-import '../index.css';
+import { useParams, Navigate, Link } from 'react-router-dom';
 
 export default function EquipmentDetail(props) {
   const params = useParams();
@@ -36,9 +34,9 @@ export default function EquipmentDetail(props) {
 
   return (
     <div className="detail-container">
-      <a href="/" className="back-class">
+      <Link to="/" className="back-class">
         ← Back
-      </a>
+      </Link>
 
       <article className="equipment-record">
         <section className="detail-card">
