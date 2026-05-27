@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import EquipmentList from './components/EquipmentList';

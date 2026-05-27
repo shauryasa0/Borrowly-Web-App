@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useParams, Navigate, Link } from 'react-router-dom';
-import StatusBadge from './StatusBadge';
+import { useParams, Navigate, Link } from 'react-router';
+import { StatusBadge } from './StatusBadge';
 
 export default function EquipmentDetail(props) {
   const params = useParams();

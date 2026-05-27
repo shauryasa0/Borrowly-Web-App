@@ -75,7 +75,7 @@ export default function AboutPage() {
         <div>
           <h2>Get in Touch</h2>
           <p>Have questions or suggestions? We'd love to hear from you!</p>
-          <a href="mailto:feedback@equipmentlog.test" className="contact-btn">
+          <a href="mailto:team@borrowlog.com" className="contact-btn">
             Send Feedback
           </a>
         </div>

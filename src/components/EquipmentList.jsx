@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import StatusBadge from './StatusBadge';
+import { Link } from 'react-router';
+import { StatusBadge } from './StatusBadge';
 
 function EquipmentCard({ item }) {
   return (
