@@ -12,10 +12,13 @@ const STATUS_BADGE_CLASSES = {
   available: 'status-badge-available',
 };
 
-export default function StatusBadge({ status }) {
+export default function StatusBadge(props) {
+  const badgeClass = STATUS_BADGE_CLASSES[props.status] ? STATUS_BADGE_CLASSES[props.status] : '';
+  const statusLabel = STATUS_LABELS[props.status] ? STATUS_LABELS[props.status] : props.status;
+
   return (
-    <span className={`badge status-badge ${STATUS_BADGE_CLASSES[status] ? STATUS_BADGE_CLASSES[status] : ''}`}>
-      {STATUS_LABELS[status] ? STATUS_LABELS[status] : status}
+    <span className={`badge status-badge ${badgeClass}`}>
+      {statusLabel}
     </span>
   );
 }

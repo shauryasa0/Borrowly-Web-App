@@ -1,8 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import EquipmentFilters from './EquipmentFilters';
+import EquipmentSummary from './EquipmentSummary';
 import StatusBadge from './StatusBadge';
 
-function EquipmentCard({ item }) {
+function EquipmentCard(props) {
+  const item = props.item;
+
   return (
     <li className="record-card">
       <div className="record-card-header">
@@ -45,9 +49,18 @@ function EquipmentCard({ item }) {
   );
 }
 
-export default function EquipmentList({ equipment }) {
+export default function EquipmentList(props) {
+  const equipment = props.equipment;
   const [statusFilter, setStatusFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+
+  const handleSearchChange = (event) => {
+    setSearchQuery(event.target.value);
+  };
+
+  const handleStatusChange = (event) => {
+    setStatusFilter(event.target.value);
+  };
 
   const handleClear = () => {
     setStatusFilter('all');
@@ -60,6 +73,39 @@ export default function EquipmentList({ equipment }) {
     return matchesStatus && matchesSearch;
   });
 
+  const mobileRecordElements = filtered.map((item) => {
+    return <EquipmentCard key={item.id} item={item} />;
+  });
+
+  const tableRowElements = filtered.map((item) => {
+    return (
+      <tr key={item.id}>
+        <th scope="row">
+          <Link to={`/detail/${item.id}`}>{item.name}</Link>
+        </th>
+        <td>{item.borrower ? item.borrower : '—'}</td>
+        <td>{item.borrowDate ? item.borrowDate : '—'}</td>
+        <td>{item.dueDate ? item.dueDate : '—'}</td>
+        <td><StatusBadge status={item.status} /></td>
+        <td>{item.condition ? item.condition : '—'}</td>
+      </tr>
+    );
+  });
+
+  const pendingReturns = equipment.filter((item) => {
+    return item.status === 'borrowed' || item.status === 'due-soon';
+  });
+
+  const reminderElements = pendingReturns.map((item) => {
+    return (
+      <li key={item.id}>
+        <strong>
+          <Link to={`/detail/${item.id}`}>{item.name}</Link>
+        </strong> — due {item.dueDate}, borrowed by {item.borrower}.
+      </li>
+    );
+  });
+
   return (
     <div className="py-3">
       <div className="container">
@@ -69,54 +115,22 @@ export default function EquipmentList({ equipment }) {
               <div className="card-body p-3">
                 <h2 className="h5 section-heading mb-2">Borrowing Log</h2>
                 <p className="table-note mb-3">Updated for the current week</p>
+                <EquipmentSummary equipment={equipment} />
 
-                <div className="filter-form">
-                  <div className="row g-2 align-items-end">
-                    <div className="col-12 col-sm-6">
-                      <label htmlFor="search-input">Search by item name</label>
-                      <input
-                        id="search-input"
-                        type="text"
-                        className="form-control"
-                        placeholder="e.g. MacBook"
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                      />
-                    </div>
-                    <div className="col-12 col-sm-4">
-                      <label htmlFor="status-filter">Filter by status</label>
-                      <select
-                        id="status-filter"
-                        className="form-select"
-                        value={statusFilter}
-                        onChange={(e) => setStatusFilter(e.target.value)}
-                      >
-                        <option value="all">All</option>
-                        <option value="borrowed">Borrowed</option>
-                        <option value="due-soon">Due Soon</option>
-                        <option value="returned">Returned</option>
-                        <option value="available">Available</option>
-                      </select>
-                    </div>
-                    <div className="col-12 col-sm-2">
-                      <button
-                        className="btn btn-return w-100"
-                        onClick={handleClear}
-                      >
-                        Clear
-                      </button>
-                    </div>
-                  </div>
-                </div>
+                <EquipmentFilters
+                  searchQuery={searchQuery}
+                  statusFilter={statusFilter}
+                  onSearchChange={handleSearchChange}
+                  onStatusChange={handleStatusChange}
+                  onClear={handleClear}
+                />
 
                 {filtered.length === 0 ? (
                   <p className="text-muted mt-3">No items match your filters.</p>
                 ) : (
                   <>
                     <ul className="mobile-record-list">
-                      {filtered.map((item) => (
-                        <EquipmentCard key={item.id} item={item} />
-                      ))}
+                      {mobileRecordElements}
                     </ul>
 
                     <div className="desktop-table-view table-responsive">
@@ -135,16 +149,7 @@ export default function EquipmentList({ equipment }) {
                           </tr>
                         </thead>
                         <tbody>
-                          {filtered.map((item) => (
-                            <tr key={item.id}>
-                              <th scope="row">{item.name}</th>
-                              <td>{item.borrower ? item.borrower : '—'}</td>
-                              <td>{item.borrowDate ? item.borrowDate : '—'}</td>
-                              <td>{item.dueDate ? item.dueDate : '—'}</td>
-                              <td><StatusBadge status={item.status} /></td>
-                              <td>{item.condition ? item.condition : '—'}</td>
-                            </tr>
-                          ))}
+                          {tableRowElements}
                         </tbody>
                       </table>
                     </div>
@@ -158,17 +163,11 @@ export default function EquipmentList({ equipment }) {
             <section className="card shadow-sm border-0 h-100">
               <div className="card-body p-3">
                 <h2 className="h5 section-heading mb-3">Return reminders</h2>
-                {equipment.filter((item) => item.status === 'borrowed' || item.status === 'due-soon').length === 0 ? (
+                {pendingReturns.length === 0 ? (
                   <p className="text-muted mb-0">No pending returns.</p>
                 ) : (
                   <ul className="list-unstyled d-grid gap-3 mb-0">
-                    {equipment
-                      .filter((item) => item.status === 'borrowed' || item.status === 'due-soon')
-                      .map((item) => (
-                        <li key={item.id}>
-                          <strong>{item.name}</strong> — due {item.dueDate}, borrowed by {item.borrower}.
-                        </li>
-                      ))}
+                    {reminderElements}
                   </ul>
                 )}
               </div>
