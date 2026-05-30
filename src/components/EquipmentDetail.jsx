@@ -2,10 +2,35 @@ import { useState } from 'react';
 import { useParams, Navigate, Link } from 'react-router';
 import { StatusBadge } from './StatusBadge';
 
+function formatDate(dateString) {
+  const [year, month, day] = dateString.split('-').map(Number);
+  return new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  }).format(new Date(year, month - 1, day));
+}
+
+function ConditionHistoryEntry(props) {
+  const entry = props.entry;
+
+  return (
+    <div className="timeline-entry">
+      <div className="timeline-dot"></div>
+      <div className="timeline-content">
+        <p className="timeline-date">{entry.date}</p>
+        <p className="timeline-note">{entry.note}</p>
+      </div>
+    </div>
+  );
+}
+
 export default function EquipmentDetail(props) {
   const params = useParams();
   const id = Number(params.id);
-  const item = props.items.find(i => i.id === id);
+  const item = props.items.find((currentItem) => {
+    return currentItem.id === id;
+  });
 
   const [status, setStatus] = useState(item ? item.status : null);
 
@@ -13,9 +38,25 @@ export default function EquipmentDetail(props) {
     return <Navigate to="/" />;
   }
 
+  const imageSrc = item.image ? item.image : '/img/placeholder.jpg';
+  const conditionHistory = item.conditionHistory ? item.conditionHistory : [];
+
   const handleMarkReturned = () => {
     setStatus('returned');
   };
+
+  const handleImageError = (event) => {
+    event.target.src = '/img/placeholder.jpg';
+  };
+
+  const conditionHistoryElements = conditionHistory.map((entry) => {
+    return (
+      <ConditionHistoryEntry
+        key={entry.date}
+        entry={entry}
+      />
+    );
+  });
 
   return (
     <div className="detail-container">
@@ -27,10 +68,10 @@ export default function EquipmentDetail(props) {
         <section className="detail-card">
           <div className="image-container">
             <img
-              src={item.image}
+              src={imageSrc}
               alt={item.name}
               className="detail-image"
-              onError={(e) => (e.target.src = '/img/placeholder.jpg')}
+              onError={handleImageError}
             />
           </div>
 
@@ -48,23 +89,13 @@ export default function EquipmentDetail(props) {
 
               {item.borrowDate && (
                 <li>
-                  <strong>Borrowed On:</strong>{' '}
-                  {new Date(item.borrowDate).toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric',
-                  })}
+                  <strong>Borrowed On:</strong> {formatDate(item.borrowDate)}
                 </li>
               )}
 
               {item.dueDate && (
                 <li>
-                  <strong>Expected Return:</strong>{' '}
-                  {new Date(item.dueDate).toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric',
-                  })}
+                  <strong>Expected Return:</strong> {formatDate(item.dueDate)}
                 </li>
               )}
 
@@ -88,19 +119,11 @@ export default function EquipmentDetail(props) {
           </div>
         </section>
 
-        {item.conditionHistory && item.conditionHistory.length > 0 && (
+        {conditionHistory.length > 0 && (
           <section className="history-section">
             <h3>Condition History</h3>
             <div className="timeline">
-              {item.conditionHistory.map((entry, index) => (
-                <div key={index} className="timeline-entry">
-                  <div className="timeline-dot"></div>
-                  <div className="timeline-content">
-                    <p className="timeline-date">{entry.date}</p>
-                    <p className="timeline-note">{entry.note}</p>
-                  </div>
-                </div>
-              ))}
+              {conditionHistoryElements}
             </div>
           </section>
         )}

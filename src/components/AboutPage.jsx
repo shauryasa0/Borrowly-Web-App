@@ -1,4 +1,4 @@
-const description ='This application provides a centralized platform for tracking borrowed equipment, managing checkout records, and maintaining condition histories. It ensures transparency and accountability in our resource-sharing process.';
+const description = 'This application provides a centralized platform for tracking borrowed equipment, managing checkout records, and maintaining condition histories. It ensures transparency and accountability in our resource-sharing process.';
 
 const missionItems = [
   'Streamline equipment borrowing and tracking',
@@ -21,25 +21,31 @@ const features = [
 ];
 
 export default function AboutPage() {
-  const missionList = missionItems.map((item, index) => (
-    <div key={index} className="mission-card">
-      <p>{item}</p>
-    </div>
-  ));
+  const missionList = missionItems.map((item) => {
+    return (
+      <div key={item} className="mission-card">
+        <p>{item}</p>
+      </div>
+    );
+  });
 
-  const teamList = teamMembers.map((member, index) => (
-    <div key={index} className="team-card">
-      <h3>{member.name}</h3>
-      <p>{member.role}</p>
-    </div>
-  ));
+  const teamList = teamMembers.map((member) => {
+    return (
+      <div key={member.name} className="team-card">
+        <h3>{member.name}</h3>
+        <p>{member.role}</p>
+      </div>
+    );
+  });
 
-  const featureList = features.map((feature, index) => (
-    <div key={index} className="feature-item">
-      <h3>{feature.title}</h3>
-      <p>{feature.description}</p>
-    </div>
-  ));
+  const featureList = features.map((feature) => {
+    return (
+      <div key={feature.title} className="feature-item">
+        <h3>{feature.title}</h3>
+        <p>{feature.description}</p>
+      </div>
+    );
+  });
 
   return (
     <>
@@ -75,7 +81,7 @@ export default function AboutPage() {
         <div>
           <h2>Get in Touch</h2>
           <p>Have questions or suggestions? We'd love to hear from you!</p>
-          <a href="mailto:team@borrowlog.com" className="contact-btn">
+          <a href="mailto:feedback@equipmentlog.test" className="contact-btn">
             Send Feedback
           </a>
         </div>

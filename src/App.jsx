@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import EquipmentList from './components/EquipmentList';
@@ -19,6 +19,7 @@ function App() {
           <Route path="/detail/:id" element={<EquipmentDetail items={equipmentData} />} />
           <Route path="/borrow" element={<BorrowForm />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="*" element={<Navigate to="/" />} />
         </Routes>
       </main>
 
