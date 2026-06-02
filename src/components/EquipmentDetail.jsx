@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useParams, Navigate, Link } from 'react-router';
-import { StatusBadge } from './StatusBadge';
+import StatusBadge from './StatusBadge';
 
 function formatDate(dateString) {
   const [year, month, day] = dateString.split('-').map(Number);
