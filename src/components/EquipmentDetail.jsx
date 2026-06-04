@@ -49,10 +49,10 @@ export default function EquipmentDetail(props) {
     event.target.src = '/img/placeholder.jpg';
   };
 
-  const conditionHistoryElements = conditionHistory.map((entry) => {
+  const conditionHistoryElements = conditionHistory.map((entry, index) => {
     return (
       <ConditionHistoryEntry
-        key={entry.date}
+        key={index}
         entry={entry}
       />
     );
