@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, Navigate, Link } from 'react-router';
 import StatusBadge from './StatusBadge';
+import { fetchEquipmentById, updateEquipment } from '../data/firebaseService';
 
 function formatDate(dateString) {
   const [year, month, day] = dateString.split('-').map(Number);
@@ -25,24 +26,66 @@ function ConditionHistoryEntry(props) {
   );
 }
 
-export default function EquipmentDetail(props) {
+export default function EquipmentDetail() {
   const params = useParams();
-  const id = Number(params.id);
-  const item = props.items.find((currentItem) => {
-    return currentItem.id === id;
-  });
+  const id = params.id;
+  
+  const [item, setItem] = useState(null);
+  const [status, setStatus] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [isUpdating, setIsUpdating] = useState(false);
 
-  const [status, setStatus] = useState(item ? item.status : null);
+  useEffect(() => {
+    const loadEquipment = async () => {
+      try {
+        setIsLoading(true);
+        const data = await fetchEquipmentById(id);
+        if (data) {
+          setItem(data);
+          setStatus(data.status);
+        } else {
+          setError('Item not found');
+        }
+      } catch (err) {
+        console.error('Error loading equipment:', err);
+        setError('Failed to load item details');
+      } finally {
+        setIsLoading(false);
+      }
+    };
 
-  if (!item) {
+    loadEquipment();
+  }, [id]);
+
+  if (isLoading) {
+    return (
+      <div className="py-3">
+        <div className="container">
+          <p className="text-center text-muted">Loading item details...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !item) {
     return <Navigate to="/" />;
   }
 
   const imageSrc = item.image ? item.image : '/img/placeholder.jpg';
   const conditionHistory = item.conditionHistory ? item.conditionHistory : [];
 
-  const handleMarkReturned = () => {
-    setStatus('returned');
+  const handleMarkReturned = async () => {
+    try {
+      setIsUpdating(true);
+      await updateEquipment(id, { status: 'returned' });
+      setStatus('returned');
+    } catch (err) {
+      console.error('Error updating status:', err);
+      setError('Failed to update item status');
+    } finally {
+      setIsUpdating(false);
+    }
   };
 
   const handleImageError = (event) => {
@@ -110,11 +153,11 @@ export default function EquipmentDetail(props) {
               <button
                 className="btn btn-return"
                 onClick={handleMarkReturned}
-                disabled={status === 'returned'}
+                disabled={status === 'returned' || isUpdating}
               >
-                {status === 'returned' ? 'Returned' : 'Mark as Returned'}
+                {isUpdating ? 'Updating...' : status === 'returned' ? 'Returned' : 'Mark as Returned'}
               </button>
-              <button className="btn btn-edit">Edit Entry</button>
+              <button className="btn btn-edit" disabled>Edit Entry</button>
             </div>
           </div>
         </section>

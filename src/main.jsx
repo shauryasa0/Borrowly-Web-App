@@ -14,7 +14,8 @@ const firebaseConfig = {
   appId: "1:373601241734:web:c2b7490d5293ed71215f07"
 };
 
-const app = initializeApp(firebaseConfig);
+// Initialize Firebase
+initializeApp(firebaseConfig);
 
 createRoot(document.getElementById('root')).render(
   <App />
