@@ -35,6 +35,7 @@ export default function EquipmentDetail() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
   const [isUpdating, setIsUpdating] = useState(false);
+  const [imageError, setImageError] = useState(false);
 
   useEffect(() => {
     const loadEquipment = async () => {
@@ -69,10 +70,19 @@ export default function EquipmentDetail() {
   }
 
   if (error || !item) {
-    return <Navigate to="/" />;
+    return (
+      <div className="detail-container">
+        <Link to="/" className="back-class">
+          ← Back
+        </Link>
+        <div className="alert alert-danger">
+          <strong>Error:</strong> {error || 'Item not found'}
+        </div>
+      </div>
+    );
   }
 
-  const imageSrc = item.image ? item.image : '/img/placeholder.jpg';
+  const imageSrc = imageError ? '/img/placeholder.jpg' : (item.image ? item.image : '/img/placeholder.jpg');
   const conditionHistory = item.conditionHistory ? item.conditionHistory : [];
 
   const handleMarkReturned = async () => {
@@ -88,8 +98,8 @@ export default function EquipmentDetail() {
     }
   };
 
-  const handleImageError = (event) => {
-    event.target.src = '/img/placeholder.jpg';
+  const handleImageError = () => {
+    setImageError(true);
   };
 
   const conditionHistoryElements = conditionHistory.map((entry, index) => {
