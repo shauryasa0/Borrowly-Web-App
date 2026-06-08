@@ -114,7 +114,6 @@ export default function EquipmentDetail(props) {
               >
                 {status === 'returned' ? 'Returned' : 'Mark as Returned'}
               </button>
-              <button className="btn btn-edit">Edit Entry</button>
             </div>
           </div>
         </section>
