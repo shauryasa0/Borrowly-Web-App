@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useParams, Navigate, Link } from 'react-router';
+import { ref, set } from 'firebase/database';
 import StatusBadge from './StatusBadge';
+import { db } from '../firebase';
 
 function formatDate(dateString) {
   const [year, month, day] = dateString.split('-').map(Number);
@@ -33,6 +35,7 @@ export default function EquipmentDetail(props) {
   });
 
   const [status, setStatus] = useState(item ? item.status : null);
+  const [markError, setMarkError] = useState(null);
 
   if (!item) {
     return <Navigate to="/" />;
@@ -42,7 +45,15 @@ export default function EquipmentDetail(props) {
   const conditionHistory = item.conditionHistory ? item.conditionHistory : [];
 
   const handleMarkReturned = () => {
+    const previousStatus = status;
     setStatus('returned');
+    setMarkError(null);
+
+    set(ref(db, 'equipmentStatus/' + item.id), 'returned')
+      .catch(() => {
+        setStatus(previousStatus);
+        setMarkError('Could not save status. Please try again.');
+      });
   };
 
   const handleImageError = (event) => {
@@ -115,6 +126,10 @@ export default function EquipmentDetail(props) {
                 {status === 'returned' ? 'Returned' : 'Mark as Returned'}
               </button>
             </div>
+
+            {markError && (
+              <p className="text-danger mt-2">{markError}</p>
+            )}
           </div>
         </section>
 

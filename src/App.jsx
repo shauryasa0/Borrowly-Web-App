@@ -14,6 +14,7 @@ function App() {
   const [borrowRequests, setBorrowRequests] = useState([]);
   const [requestsLoading, setRequestsLoading] = useState(true);
   const [requestsError, setRequestsError] = useState(null);
+  const [equipmentStatuses, setEquipmentStatuses] = useState({});
 
   useEffect(() => {
     const requestsRef = ref(db, 'borrowRequests');
@@ -39,6 +40,22 @@ function App() {
     return unsubscribe;
   }, []);
 
+  useEffect(() => {
+    const statusRef = ref(db, 'equipmentStatus');
+    const unsubscribe = onValue(statusRef, (snapshot) => {
+      const data = snapshot.val();
+      setEquipmentStatuses(data || {});
+    });
+    return unsubscribe;
+  }, []);
+
+  const mergedEquipment = equipmentData.map((item) => {
+    if (equipmentStatuses[item.id]) {
+      return { ...item, status: equipmentStatuses[item.id] };
+    }
+    return item;
+  });
+
   return (
     <BrowserRouter>
       <Header />
@@ -47,7 +64,7 @@ function App() {
         <Routes>
           <Route path="/" element={
             <EquipmentList
-              equipment={equipmentData}
+              equipment={mergedEquipment}
               borrowRequests={borrowRequests}
               requestsLoading={requestsLoading}
               requestsError={requestsError}
@@ -55,13 +72,13 @@ function App() {
           } />
           <Route path="/log" element={
             <EquipmentList
-              equipment={equipmentData}
+              equipment={mergedEquipment}
               borrowRequests={borrowRequests}
               requestsLoading={requestsLoading}
               requestsError={requestsError}
             />
           } />
-          <Route path="/detail/:id" element={<EquipmentDetail items={equipmentData} />} />
+          <Route path="/detail/:id" element={<EquipmentDetail items={mergedEquipment} />} />
           <Route path="/borrow" element={<BorrowForm />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<Navigate to="/" />} />
