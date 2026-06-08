@@ -63,6 +63,17 @@ export default function EquipmentList(props) {
     );
   });
 
+  const borrowRequestElements = borrowRequests.map((request) => {
+    return (
+      <li key={request.id} className="border rounded p-2">
+        <strong>{request.applicantName}</strong> requested{' '}
+        <em>{request.itemName}</em>
+        {request.startDate && ` · ${request.startDate}`}
+        {request.endDate && ` – ${request.endDate}`}
+      </li>
+    );
+  });
+
   return (
     <div className="py-3">
       <div className="container">
@@ -139,14 +150,7 @@ export default function EquipmentList(props) {
                 <div className="card-body p-3">
                   <h2 className="h5 section-heading mb-3">Pending Borrow Requests</h2>
                   <ul className="list-unstyled d-grid gap-2 mb-0">
-                    {borrowRequests.map((request) => (
-                      <li key={request.id} className="border rounded p-2">
-                        <strong>{request.applicantName}</strong> requested{' '}
-                        <em>{request.itemName}</em>
-                        {request.startDate && ` · ${request.startDate}`}
-                        {request.endDate && ` – ${request.endDate}`}
-                      </li>
-                    ))}
+                    {borrowRequestElements}
                   </ul>
                 </div>
               </section>
