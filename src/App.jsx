@@ -12,20 +12,30 @@ import { db } from './firebase';
 
 function App() {
   const [borrowRequests, setBorrowRequests] = useState([]);
+  const [requestsLoading, setRequestsLoading] = useState(true);
+  const [requestsError, setRequestsError] = useState(null);
 
   useEffect(() => {
     const requestsRef = ref(db, 'borrowRequests');
-    const unsubscribe = onValue(requestsRef, (snapshot) => {
-      const data = snapshot.val();
-      if (data) {
-        const requestsArray = Object.keys(data).map((key) => {
-          return { id: key, ...data[key] };
-        });
-        setBorrowRequests(requestsArray);
-      } else {
-        setBorrowRequests([]);
+    const unsubscribe = onValue(
+      requestsRef,
+      (snapshot) => {
+        const data = snapshot.val();
+        if (data) {
+          const requestsArray = Object.keys(data).map((key) => {
+            return { id: key, ...data[key] };
+          });
+          setBorrowRequests(requestsArray);
+        } else {
+          setBorrowRequests([]);
+        }
+        setRequestsLoading(false);
+      },
+      (error) => {
+        setRequestsError(error.message);
+        setRequestsLoading(false);
       }
-    });
+    );
     return unsubscribe;
   }, []);
 
@@ -35,8 +45,22 @@ function App() {
 
       <main>
         <Routes>
-          <Route path="/" element={<EquipmentList equipment={equipmentData} borrowRequests={borrowRequests} />} />
-          <Route path="/log" element={<EquipmentList equipment={equipmentData} borrowRequests={borrowRequests} />} />
+          <Route path="/" element={
+            <EquipmentList
+              equipment={equipmentData}
+              borrowRequests={borrowRequests}
+              requestsLoading={requestsLoading}
+              requestsError={requestsError}
+            />
+          } />
+          <Route path="/log" element={
+            <EquipmentList
+              equipment={equipmentData}
+              borrowRequests={borrowRequests}
+              requestsLoading={requestsLoading}
+              requestsError={requestsError}
+            />
+          } />
           <Route path="/detail/:id" element={<EquipmentDetail items={equipmentData} />} />
           <Route path="/borrow" element={<BorrowForm />} />
           <Route path="/about" element={<AboutPage />} />

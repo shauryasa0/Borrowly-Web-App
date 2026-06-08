@@ -8,6 +8,8 @@ import StatusBadge from './StatusBadge';
 export default function EquipmentList(props) {
   const equipment = props.equipment;
   const borrowRequests = props.borrowRequests || [];
+  const requestsLoading = props.requestsLoading;
+  const requestsError = props.requestsError;
   const [statusFilter, setStatusFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -143,20 +145,26 @@ export default function EquipmentList(props) {
           </div>
         </div>
 
-        {borrowRequests.length > 0 && (
-          <div className="row mt-3">
-            <div className="col-12">
-              <section className="card shadow-sm border-0">
-                <div className="card-body p-3">
-                  <h2 className="h5 section-heading mb-3">Pending Borrow Requests</h2>
+        <div className="row mt-3">
+          <div className="col-12">
+            <section className="card shadow-sm border-0">
+              <div className="card-body p-3">
+                <h2 className="h5 section-heading mb-3">Pending Borrow Requests</h2>
+                {requestsLoading ? (
+                  <p className="text-muted mb-0">Loading requests...</p>
+                ) : requestsError ? (
+                  <p className="text-danger mb-0">Error loading requests: {requestsError}</p>
+                ) : borrowRequests.length === 0 ? (
+                  <p className="text-muted mb-0">No pending requests.</p>
+                ) : (
                   <ul className="list-unstyled d-grid gap-2 mb-0">
                     {borrowRequestElements}
                   </ul>
-                </div>
-              </section>
-            </div>
+                )}
+              </div>
+            </section>
           </div>
-        )}
+        </div>
       </div>
     </div>
   );
