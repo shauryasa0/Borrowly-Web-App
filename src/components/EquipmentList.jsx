@@ -70,8 +70,8 @@ export default function EquipmentList(props) {
       <li key={request.id} className="border rounded p-2">
         <strong>{request.applicantName}</strong> requested{' '}
         <em>{request.itemName}</em>
-        {request.startDate && ` · ${request.startDate}`}
-        {request.endDate && ` – ${request.endDate}`}
+        {request.startDate && <span> · {request.startDate}</span>}
+        {request.endDate && <span> – {request.endDate}</span>}
       </li>
     );
   });

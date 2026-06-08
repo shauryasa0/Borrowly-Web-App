@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { ref, push } from 'firebase/database';
-import { db } from '../firebase';
+import { getDatabase, ref, push } from 'firebase/database';
 
 export default function BorrowForm() {
   const [formData, setFormData] = useState({
@@ -28,6 +27,7 @@ export default function BorrowForm() {
     event.preventDefault();
     setSubmitStatus('submitting');
 
+    const db = getDatabase();
     const requestsRef = ref(db, 'borrowRequests');
     push(requestsRef, formData)
       .then(() => {

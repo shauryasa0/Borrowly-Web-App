@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { useParams, Navigate, Link } from 'react-router';
-import { ref, set } from 'firebase/database';
+import { getDatabase, ref, set } from 'firebase/database';
 import StatusBadge from './StatusBadge';
-import { db } from '../firebase';
 
 function formatDate(dateString) {
   const [year, month, day] = dateString.split('-').map(Number);
@@ -49,6 +48,7 @@ export default function EquipmentDetail(props) {
     setStatus('returned');
     setMarkError(null);
 
+    const db = getDatabase();
     set(ref(db, 'equipmentStatus/' + item.id), 'returned')
       .catch(() => {
         setStatus(previousStatus);
