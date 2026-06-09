@@ -6,13 +6,15 @@ import ConditionReportForm from './detail/condition-report-form';
 import EquipmentDetailCard from './detail/equipment-detail-card';
 import { CONDITION_LABELS } from './detail/condition-options';
 import { formatDateTime } from '../utils/date-formatters';
+import { fetchEquipmentById } from '../data/firebase-service';
 
 export default function EquipmentDetail(props) {
   const params = useParams();
-  const itemId = Number(params.id);
+  const itemId = params.id;
+  const [firebaseItem, setFirebaseItem] = useState(null);
   const item = props.items.find((currentItem) => {
-    return currentItem.id === itemId;
-  });
+    return String(currentItem.id) === itemId;
+  }) || firebaseItem;
   const hasItem = Boolean(item);
 
   const [markState, setMarkState] = useState({

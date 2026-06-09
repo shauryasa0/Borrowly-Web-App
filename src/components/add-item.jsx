@@ -8,9 +8,6 @@ export default function AddItemForm() {
     name: '',
     image: '',
     status: 'available',
-    borrower: '',
-    borrowDate: '',
-    dueDate: '',
     condition: '',
   });
 
@@ -38,9 +35,6 @@ export default function AddItemForm() {
         name: formData.name,
         image: formData.image || '/img/placeholder.jpg',
         status: formData.status,
-        borrower: formData.borrower || null,
-        borrowDate: formData.borrowDate || null,
-        dueDate: formData.dueDate || null,
         condition: formData.condition || '',
         conditionHistory: [],
       });
@@ -64,9 +58,6 @@ export default function AddItemForm() {
       name: '',
       image: '',
       status: 'available',
-      borrower: '',
-      borrowDate: '',
-      dueDate: '',
       condition: '',
     });
     setError(null);
@@ -161,49 +152,6 @@ export default function AddItemForm() {
                         value={formData.condition}
                         onChange={handleChange}
                         placeholder="e.g., Battery included"
-                      />
-                    </div>
-                  </div>
-                </fieldset>
-
-                <fieldset>
-                  <legend>Borrowing Information (optional)</legend>
-                  
-                  <div className="row g-3">
-                    <div className="col-12 col-md-6">
-                      <label className="form-label" htmlFor="borrower">Borrower Name</label>
-                      <input
-                        className="form-control"
-                        type="text"
-                        id="borrower"
-                        name="borrower"
-                        value={formData.borrower}
-                        onChange={handleChange}
-                        placeholder="Name of person borrowing"
-                      />
-                    </div>
-
-                    <div className="col-12 col-md-6">
-                      <label className="form-label" htmlFor="borrowDate">Borrow Date</label>
-                      <input
-                        className="form-control"
-                        type="date"
-                        id="borrowDate"
-                        name="borrowDate"
-                        value={formData.borrowDate}
-                        onChange={handleChange}
-                      />
-                    </div>
-
-                    <div className="col-12 col-md-6">
-                      <label className="form-label" htmlFor="dueDate">Due Date</label>
-                      <input
-                        className="form-control"
-                        type="date"
-                        id="dueDate"
-                        name="dueDate"
-                        value={formData.dueDate}
-                        onChange={handleChange}
                       />
                     </div>
                   </div>
