@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { addEquipment } from '../data/firebaseService';
+import { addEquipment } from '../data/firebase-service';
 
 export default function AddItemForm() {
   const navigate = useNavigate();
