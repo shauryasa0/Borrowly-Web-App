@@ -50,6 +50,7 @@ function App() {
             element={<EquipmentDetail items={mergedEquipment} statusesError={statusesError} />}
           />
           <Route path="/borrow" element={<BorrowForm />} />
+          <Route path="/add-item" element={<AddItemForm />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>

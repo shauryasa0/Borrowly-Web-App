@@ -16,6 +16,7 @@ export default function Header() {
           <ul className="nav nav-pills row row-cols-2 row-cols-md-auto g-2 mb-0">
             <li className="nav-item col"><NavLink className="nav-link" to="/log">Log View</NavLink></li>
             <li className="nav-item col"><NavLink className="nav-link" to="/borrow">Add Entry</NavLink></li>
+            <li className="nav-item col"><NavLink className="nav-link" to="/add-item">Add Item</NavLink></li>
             <li className="nav-item col"><NavLink className="nav-link" to="/about">About</NavLink></li>
           </ul>
         </div>
