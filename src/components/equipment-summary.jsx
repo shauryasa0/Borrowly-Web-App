@@ -1,13 +1,5 @@
-import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
-
-function SummaryMetric(props) {
-  return (
-    <li className="summary-metric">
-      <span className="summary-value">{props.value}</span>
-      <span className="summary-label">{props.label}</span>
-    </li>
-  );
-}
+import EquipmentStatusChart from './summary/equipment-status-chart';
+import SummaryMetric from './summary/summary-metric';
 
 function countItemsWithStatus(equipment, status) {
   const matchingItems = equipment.filter((item) => {
@@ -28,6 +20,7 @@ export default function EquipmentSummary(props) {
     { label: 'Total items', value: equipment.length },
     { label: 'Borrowed', value: borrowedCount },
     { label: 'Due soon', value: dueSoonCount },
+    { label: 'Returned', value: returnedCount },
     { label: 'Available', value: availableCount },
   ];
 
@@ -50,32 +43,12 @@ export default function EquipmentSummary(props) {
     );
   });
 
-  const chartCells = chartData.map((entry) => {
-    return <Cell key={entry.name} fill={entry.color} />;
-  });
-
   return (
     <section className="equipment-summary" aria-label="Equipment summary">
       <ul>
         {summaryElements}
       </ul>
-      {chartData.length > 0 && (
-        <ResponsiveContainer width="100%" height={160}>
-          <PieChart>
-            <Pie
-              data={chartData}
-              cx="50%"
-              cy="50%"
-              innerRadius={45}
-              outerRadius={68}
-              dataKey="value"
-            >
-              {chartCells}
-            </Pie>
-            <Tooltip />
-          </PieChart>
-        </ResponsiveContainer>
-      )}
+      <EquipmentStatusChart chartData={chartData} />
     </section>
   );
 }

@@ -140,13 +140,92 @@ body {
   padding: 1rem;
 }
 
-.history-section h3 {
+.history-section h3,
+.condition-report-section h3 {
   border-bottom: 2px solid #8a632c;
   color: #23415f;
   display: inline-block;
   margin-bottom: 1rem;
   margin-top: 0;
   padding-bottom: 0.5rem;
+}
+
+.condition-report-section {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  padding: 1rem;
+}
+
+.condition-report-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.condition-report-form fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.condition-report-form legend {
+  color: #23415f;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.condition-choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.condition-choice {
+  align-items: center;
+  background-color: #ffffff;
+  border: 1px solid #d5cdc0;
+  border-radius: 6px;
+  color: #23415f;
+  display: flex;
+  font-weight: 600;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.7rem;
+}
+
+.condition-choice input {
+  accent-color: #23415f;
+}
+
+.condition-choice label {
+  cursor: pointer;
+  margin: 0;
+}
+
+.condition-choice.active {
+  background-color: #23415f;
+  border-color: #23415f;
+  color: #ffffff;
+}
+
+.condition-preview {
+  background-color: #f8f6f1;
+  border-left: 4px solid #8a632c;
+  border-radius: 6px;
+  padding: 0.75rem;
+}
+
+.condition-preview-label {
+  color: #5d6878;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.condition-submit {
+  font-weight: 600;
+  justify-self: start;
 }
 
 .timeline {
