@@ -1,55 +1,24 @@
-import { useState, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
-import { getDatabase, ref, onValue } from 'firebase/database';
-import Header from './components/Header';
-import Footer from './components/Footer';
-import EquipmentList from './components/EquipmentList';
-import AddItemForm from './components/AddItemForm';
-import BorrowForm from './components/BorrowForm';
-import EquipmentDetail from './components/EquipmentDetail';
-import AboutPage from './components/AboutPage';
-import equipmentData from './data/equipmentData';
+import AboutPage from './components/about-page';
+import BorrowForm from './components/borrow-form';
+import EquipmentDetail from './components/equipment-detail';
+import EquipmentList from './components/equipment-list';
+import Header from './components/header';
+import Footer from './components/footer';
+import equipmentData from './data/equipment-data';
+import useBorrowRequests from './hooks/use-borrow-requests';
+import useEquipmentStatuses from './hooks/use-equipment-statuses';
 
 function App() {
-  const [borrowRequests, setBorrowRequests] = useState([]);
-  const [requestsLoading, setRequestsLoading] = useState(true);
-  const [requestsError, setRequestsError] = useState(null);
-  const [equipmentStatuses, setEquipmentStatuses] = useState({});
-
-  useEffect(() => {
-    const db = getDatabase();
-    const requestsRef = ref(db, 'borrowRequests');
-    const unsubscribe = onValue(
-      requestsRef,
-      (snapshot) => {
-        const data = snapshot.val();
-        if (data) {
-          const requestsArray = Object.keys(data).map((key) => {
-            return { id: key, ...data[key] };
-          });
-          setBorrowRequests(requestsArray);
-        } else {
-          setBorrowRequests([]);
-        }
-        setRequestsLoading(false);
-      },
-      (error) => {
-        setRequestsError(error.message);
-        setRequestsLoading(false);
-      }
-    );
-    return unsubscribe;
-  }, []);
-
-  useEffect(() => {
-    const db = getDatabase();
-    const statusRef = ref(db, 'equipmentStatus');
-    const unsubscribe = onValue(statusRef, (snapshot) => {
-      const data = snapshot.val();
-      setEquipmentStatuses(data || {});
-    });
-    return unsubscribe;
-  }, []);
+  const {
+    equipmentStatuses,
+    statusesError,
+  } = useEquipmentStatuses();
+  const {
+    borrowRequests,
+    requestsLoading,
+    requestsError,
+  } = useBorrowRequests();
 
   const mergedEquipment = equipmentData.map((item) => {
     if (equipmentStatuses[item.id]) {
@@ -57,6 +26,15 @@ function App() {
     }
     return item;
   });
+  const logView = (
+    <EquipmentList
+      equipment={mergedEquipment}
+      borrowRequests={borrowRequests}
+      requestsLoading={requestsLoading}
+      requestsError={requestsError}
+      statusesError={statusesError}
+    />
+  );
 
   return (
     <BrowserRouter>
@@ -64,10 +42,12 @@ function App() {
 
       <main>
         <Routes>
-          <Route path="/" element={<EquipmentList equipment={equipmentData} />} />
-          <Route path="/log" element={<EquipmentList equipment={equipmentData} />} />
-          <Route path="/detail/:id" element={<EquipmentDetail />} />
-          <Route path="/add" element={<AddItemForm />} />
+          <Route path="/" element={logView} />
+          <Route path="/log" element={logView} />
+          <Route
+            path="/detail/:id"
+            element={<EquipmentDetail items={mergedEquipment} statusesError={statusesError} />}
+          />
           <Route path="/borrow" element={<BorrowForm />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<Navigate to="/" />} />

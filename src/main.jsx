@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './index.css';
-import App from './App.jsx';
+import App from './app.jsx';
 import { initializeApp } from 'firebase/app';
 
 const firebaseConfig = {

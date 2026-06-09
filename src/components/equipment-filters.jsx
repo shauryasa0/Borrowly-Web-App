@@ -6,6 +6,7 @@ export default function EquipmentFilters(props) {
           <label htmlFor="search-input">Search by item name</label>
           <input
             id="search-input"
+            name="searchQuery"
             type="text"
             className="form-control"
             placeholder="e.g. MacBook"
@@ -17,6 +18,7 @@ export default function EquipmentFilters(props) {
           <label htmlFor="status-filter">Filter by status</label>
           <select
             id="status-filter"
+            name="statusFilter"
             className="form-select"
             value={props.statusFilter}
             onChange={props.onStatusChange}

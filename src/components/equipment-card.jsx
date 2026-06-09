@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import StatusBadge from './StatusBadge';
+import StatusBadge from './status-badge';
 
 export default function EquipmentCard(props) {
   const item = props.item;
