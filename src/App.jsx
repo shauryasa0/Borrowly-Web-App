@@ -3,6 +3,7 @@ import AboutPage from './components/about-page';
 import BorrowForm from './components/borrow-form';
 import EquipmentDetail from './components/equipment-detail';
 import EquipmentList from './components/equipment-list';
+import AddItemForm from './components/add-item';
 import Header from './components/header';
 import Footer from './components/footer';
 import equipmentData from './data/equipment-data';
