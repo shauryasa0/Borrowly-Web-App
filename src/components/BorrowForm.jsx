@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { getDatabase, ref, push } from 'firebase/database';
 
 export default function BorrowForm() {
   const [formData, setFormData] = useState({
@@ -10,7 +11,7 @@ export default function BorrowForm() {
     reason: '',
   });
 
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState('idle');
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -24,25 +25,61 @@ export default function BorrowForm() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    setIsSubmitted(true);
+    setSubmitStatus('submitting');
+
+    const db = getDatabase();
+    const requestsRef = ref(db, 'borrowRequests');
+    push(requestsRef, formData)
+      .then(() => {
+        setSubmitStatus('success');
+      })
+      .catch(() => {
+        setSubmitStatus('error');
+      });
   };
 
   const handleReset = () => {
-    setIsSubmitted(false);
+    setSubmitStatus('idle');
+    setFormData({
+      applicantName: '',
+      groupName: '',
+      itemName: '',
+      startDate: '',
+      endDate: '',
+      reason: '',
+    });
   };
 
-  if (isSubmitted) {
+  if (submitStatus === 'success') {
     return (
       <div className="py-3">
         <div className="container">
           <section className="alert alert-success shadow-sm mx-auto content-card" role="alert">
             <h2 className="alert-heading h4 mb-3">Request Confirmed</h2>
             <p>
-              Thank you, <strong>{formData.applicantName}</strong>. Your request for the <strong>{formData.itemName}</strong> has been successfully recorded.
+              Thank you, <strong>{formData.applicantName}</strong>. Your request for the{' '}
+              <strong>{formData.itemName}</strong> has been successfully recorded.
             </p>
             <hr />
             <button className="btn btn-return mt-2" onClick={handleReset}>
               Submit Another Request
+            </button>
+          </section>
+        </div>
+      </div>
+    );
+  }
+
+  if (submitStatus === 'error') {
+    return (
+      <div className="py-3">
+        <div className="container">
+          <section className="alert alert-danger shadow-sm mx-auto content-card" role="alert">
+            <h2 className="alert-heading h4 mb-3">Submission Failed</h2>
+            <p>There was an error submitting your request. Please try again.</p>
+            <hr />
+            <button className="btn btn-return mt-2" onClick={handleReset}>
+              Try Again
             </button>
           </section>
         </div>
@@ -141,8 +178,12 @@ export default function BorrowForm() {
                   </div>
                 </fieldset>
 
-                <button type="submit" className="btn btn-return form-submit">
-                  Submit Request
+                <button
+                  type="submit"
+                  className="btn btn-return form-submit"
+                  disabled={submitStatus === 'submitting'}
+                >
+                  {submitStatus === 'submitting' ? 'Submitting...' : 'Submit Request'}
                 </button>
               </form>
             </div>

@@ -7,6 +7,9 @@ import StatusBadge from './StatusBadge';
 
 export default function EquipmentList(props) {
   const equipment = props.equipment;
+  const borrowRequests = props.borrowRequests || [];
+  const requestsLoading = props.requestsLoading;
+  const requestsError = props.requestsError;
   const [statusFilter, setStatusFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -58,6 +61,17 @@ export default function EquipmentList(props) {
         <strong>
           <Link to={`/detail/${item.id}`}>{item.name}</Link>
         </strong> — due {item.dueDate}, borrowed by {item.borrower}.
+      </li>
+    );
+  });
+
+  const borrowRequestElements = borrowRequests.map((request) => {
+    return (
+      <li key={request.id} className="border rounded p-2">
+        <strong>{request.applicantName}</strong> requested{' '}
+        <em>{request.itemName}</em>
+        {request.startDate && <span> · {request.startDate}</span>}
+        {request.endDate && <span> – {request.endDate}</span>}
       </li>
     );
   });
@@ -124,6 +138,27 @@ export default function EquipmentList(props) {
                 ) : (
                   <ul className="list-unstyled d-grid gap-3 mb-0">
                     {reminderElements}
+                  </ul>
+                )}
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div className="row mt-3">
+          <div className="col-12">
+            <section className="card shadow-sm border-0">
+              <div className="card-body p-3">
+                <h2 className="h5 section-heading mb-3">Pending Borrow Requests</h2>
+                {requestsLoading ? (
+                  <p className="text-muted mb-0">Loading requests...</p>
+                ) : requestsError ? (
+                  <p className="text-danger mb-0">Error loading requests: {requestsError}</p>
+                ) : borrowRequests.length === 0 ? (
+                  <p className="text-muted mb-0">No pending requests.</p>
+                ) : (
+                  <ul className="list-unstyled d-grid gap-2 mb-0">
+                    {borrowRequestElements}
                   </ul>
                 )}
               </div>

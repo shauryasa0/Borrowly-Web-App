@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, Navigate, Link } from 'react-router';
+import { getDatabase, ref, set } from 'firebase/database';
 import StatusBadge from './StatusBadge';
 import { fetchEquipmentById, updateEquipment } from '../data/firebaseService';
 
@@ -169,6 +170,10 @@ export default function EquipmentDetail() {
               </button>
               <button className="btn btn-edit" disabled>Edit Entry</button>
             </div>
+
+            {markError && (
+              <p className="text-danger mt-2">{markError}</p>
+            )}
           </div>
         </section>
 
